@@ -1,13 +1,24 @@
 name: Déballage
-on: push
+
+on:
+  push:
+    branches: [main]
+    paths: ["*.zip"]     # uniquement si un fichier .zip est déposé à la racine
+
 permissions:
   contents: write
+  actions: write         # pour relancer la publication du site ensuite
+
 jobs:
   unpack:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
+
+      - name: Déballer le zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           z=$(ls *.zip 2>/dev/null | head -1)
           [ -n "$z" ] || exit 0
           unzip -q -o "$z" -x "*/.github/*" -d /tmp/x
@@ -18,3 +29,4 @@ jobs:
           git add -A
           git commit -m "Déballage du site"
           git push
+          gh workflow run pages.yml
