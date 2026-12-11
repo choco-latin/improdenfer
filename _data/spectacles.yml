@@ -1,17 +1,121 @@
-# Un bloc par événement. Les événements passés disparaissent tout seuls.
-# image : nom du fichier placé dans assets/images/spectacles/
-# reservation : lien Framaforms (laisser vide s'il n'y en a pas)
+# Un bloc par événement. Les événements passés disparaissent tout seuls
+# (la page se met à jour chaque nuit).
+#
+# type        : Match, Cabaret, Atelier Découverte, Tournoi...
+# date        : AAAA-MM-JJ
+# horaires    : texte libre, par exemple 18h50 à 21h30
+# image       : nom de l'affiche placée dans assets/images/spectacles/
+# reservation : lien du formulaire Framaforms (laisser vide s'il n'y en a pas :
+#               le bouton « Réserver » n'apparaît alors pas)
 
 - type: Match
   date: 2026-12-12
   horaires: 18h50 à 21h30
-  description: Quoi de mieux qu'un match endiablé pour égayer ta soirée ?
-  image: match-2026-12-12.jpg
-  reservation: https://framaforms.org/A-REMPLACER
+  description: Le dernier match de l'année 2026 !
+  image: 2026-12-12.jpg
+  reservation:
+
+- type: Cabaret
+  date: 2027-01-09
+  horaires: 18h50 à 21h30
+  description: La bonne résolution de 2027, venir à tous les spectacles Impro D'Enfer !
+  image: 2027-01-09-cabaret.jpg
+  reservation:
 
 - type: Atelier Découverte
   date: 2027-01-09
+  horaires: 15h30 à 17h45
+  description: Un atelier ouvert à tous pour découvrir l'improvisation
+  image: 2027-01-09-atelier.jpg
+  reservation:
+
+- type: Cabaret
+  date: 2027-02-06
+  horaires: 18h50 à 21h30
+  description: Il fait froid ? Vient réchauffer ton coeur avec les Impro d'Enfer !
+  image: 2027-02-06-cabaret.jpg
+  reservation:
+
+- type: Atelier Découverte
+  date: 2027-02-06
   horaires: 15h30 à 17h30
-  description: Un atelier ouvert à tous pour découvrir l'improvisation.
-  image: atelier-2027-01-09.jpg
+  description: Un atelier ouvert à tous pour découvrir l'improvisation
+  image: 2027-02-06-atelier.jpg
+  reservation:
+
+- type: Match
+  date: 2027-02-27
+  horaires: 18h50 à 21h30
+  description: Allez viens, on va bien rigoler !
+  image: 2027-02-27.jpg
+  reservation:
+
+- type: Atelier Découverte
+  date: 2027-03-06
+  horaires: 15h30 à 17h30
+  description: Un atelier ouvert à tous pour découvrir l'improvisation
+  image: 2027-03-06-atelier.jpg
+  reservation:
+
+- type: Match
+  date: 2027-03-06
+  horaires: 18h50 à 21h30
+  description: Allez viens, ca va être chouette
+  image: 2027-03-06-match.jpg
+  reservation:
+
+- type: Match
+  date: 2027-03-20
+  horaires: 18h50 à 21h30
+  description: Impro d'Enfer affronte La Cible de Rennes !!
+  image: 2027-03-20.jpg
+  reservation:
+
+- type: Atelier Découverte
+  date: 2027-04-03
+  horaires: 15h30 à 17h30
+  description: Un atelier ouvert à tous pour découvrir l'improvisation
+  image: 2027-04-03-atelier.jpg
+  reservation:
+
+- type: Cabaret
+  date: 2027-04-03
+  horaires: 18h50 à 21h30
+  description: Pourquoi hésiter quand on sait qu'on va bien rigoler ?
+  image: 2027-04-03-cabaret.jpg
+  reservation:
+
+- type: Match
+  date: 2027-04-24
+  horaires: 19h00 à 21h30
+  description: Quand est-ce que tu auras l'occasion de voir un démon et un ours s'affronter ?
+  image: 2027-04-24.jpg
+  reservation:
+
+- type: Tournoi
+  date: 2027-05-29
+  horaires: 19h30 à 22h30
+  description: Parce qu'un match ce n'est pas assez, on vous en donne 3 !
+  image: 2027-05-29.jpg
+  reservation:
+
+- type: Atelier Découverte
+  date: 2027-06-05
+  horaires: 15h30 à 17h30
+  description: Un atelier ouvert à tous pour découvrir l'improvisation
+  image: 2027-06-05-atelier.jpg
+  reservation:
+
+- type: Cabaret
+  date: 2027-06-05
+  horaires: 18h50 à 21h30
+  description: Wow mais elle est passée vite cette année ?!
+  image: 2027-06-05-cabaret.jpg
+  reservation:
+
+- type: Match
+  date: 2027-06-12
+  horaires: 19h00 à 21h30
+  description: Le dernier match de la Saison !! Pas de réservation nécessaire !
+  image: 2027-06-12.jpg
   reservation:

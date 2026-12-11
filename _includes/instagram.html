@@ -1,13 +1,15 @@
-<div class="insta">
-  <div class="insta-track">
-    {% for post in site.data.instagram %}
-    <div class="insta-item">
-      <blockquote class="instagram-media" data-instgrm-permalink="{{ post.url }}" data-instgrm-version="14">
-        <a href="{{ post.url }}">{{ post.description }}</a>
-      </blockquote>
-    </div>
+{% assign feed = site.data.instagram_feed %}
+
+{% if feed.posts %}
+<div class="insta-row">
+
+    {% for post in feed.posts %}
+    <a class="insta-card"
+       href="{{ post.permalink }}"
+       aria-label="Voir la publication sur Instagram">
+        <img src="{{ post.sizes.medium.mediaUrl }}" alt="" loading="lazy">
+    </a>
     {% endfor %}
-  </div>
-  <button class="btn insta-load">Afficher les publications Instagram</button>
-  <p class="small">L'affichage charge du contenu d'Instagram, qui peut déposer des cookies.</p>
+
 </div>
+{% endif %}

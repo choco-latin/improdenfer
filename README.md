@@ -1,44 +1,66 @@
 # Site Impro d'Enfer
 
-Site statique Jekyll publié automatiquement sur GitLab Pages à chaque modification.
+Site statique Jekyll publié automatiquement (GitHub Pages ou GitLab Pages) à chaque
+modification, et reconstruit chaque nuit pour masquer les événements passés.
 
-[https://choco-latin.github.io/improdenfer/](https://choco-latin.github.io/improdenfer/)
 
 ## Modifier le contenu
 
 Tout ce qui change souvent est dans le dossier `_data/` :
 
-- `spectacles.yml` : les événements. Ajoutez un bloc par événement et mettez l'affiche dans `assets/images/spectacles/`. Les événements passés disparaissent seuls.
-- `instagram.yml` : les publications du carrousel (lien + description).
-- `site.yml` : adresse, e-mail, réseaux, lien Framaforms de la newsletter, clé Web3Forms.
+- `spectacles.yml` : les événements. Ajoutez un bloc par événement et mettez l'affiche
+  dans `assets/images/spectacles/`. Les événements passés disparaissent seuls.
+- `equipe.yml` : la team démoniaque (nom, photo, texte). Photos dans `assets/images/equipe/`.
+- `site.yml` : adresse, e-mail, réseaux, lien Framaforms de la newsletter, clé Web3Forms,
+  lien du flux Behold.
 
-Les textes des pages sont dans les fichiers `.md` à la racine (Markdown).
+Le carrousel Instagram se met à jour tout seul chaque nuit avec les 6 dernières
+publications, via behold.so.
 
-## Images à ajouter (depuis le gestionnaire de médias Wix)
+Les textes des pages sont dans les fichiers `.md` à la racine (Markdown) :
+`nous-rejoindre.md`, `qui-sommes-nous.md`, `mentions-legales.md`,
+`politique-de-confidentialite.md`.
 
-- `assets/images/logo.png` : logo
-- `assets/images/hero.jpg` : photo de fond
-- `assets/images/ateliers-confirmes.jpg` et `ateliers-fondamentaux.jpg` : visuels de « Nous rejoindre »
-- `assets/images/spectacles/…` : affiches des événements
+
+## À compléter avant la mise en ligne
+
+1. `_data/site.yml` : lien Framaforms de la newsletter, clé Web3Forms, lien Behold.
+2. `_data/spectacles.yml` : le lien Framaforms de chaque événement (champ `reservation`).
+3. `mentions-legales.md` : forme juridique, numéro d'enregistrement, directeur de la publication.
+
+
+## Images
+
+Toutes les images du site sont déjà dans `assets/images/` (logo, photo d'accueil,
+photos de « Qui sommes-nous ? », portraits, affiches des spectacles).
+
 
 ## Mise en ligne
 
-1. Créer un projet sur gitlab.com et y pousser ces fichiers.
-2. Remplacer les `A-REMPLACER` dans `_data/`.
-3. Dans Build → Pipeline schedules, ajouter une exécution quotidienne pour masquer les événements passés.
-4. Dans Deploy → Pages → Domains, ajouter `improdenfer.com` et `www.improdenfer.com`, puis créer les enregistrements DNS indiqués.
+### GitHub (recommandé)
+
+Le fichier `.github/workflows/pages.yml` construit et publie le site, reconstruction
+nocturne comprise.
+
+1. Créer un dépôt public sur github.com et y déposer les fichiers.
+2. Dans Settings → Pages, choisir « GitHub Actions » comme source.
+3. Le site se publie à chaque modification ; l'onglet Actions montre l'avancement.
+
+Attention : sur un dépôt sans aucune modification pendant 60 jours, GitHub suspend la
+reconstruction quotidienne. Il suffit de la réactiver dans l'onglet Actions.
+
+### GitLab
+
+Le fichier `.gitlab-ci.yml` fait la même chose. Ajouter une exécution quotidienne dans
+Build → Pipeline schedules.
+
+### Nom de domaine
+
+Dans les réglages Pages, ajouter `improdenfer.com` et `www.improdenfer.com`, puis créer
+les enregistrements DNS indiqués par la plateforme.
+
 
 ## Tester en local (facultatif)
 
     bundle install
     bundle exec jekyll serve
-
-## Héberger sur GitHub plutôt que GitLab
-
-Le fichier `.github/workflows/pages.yml` fait le même travail que `.gitlab-ci.yml`, reconstruction quotidienne comprise.
-
-1. Créer un dépôt sur github.com et y déposer les fichiers (bouton « Add file → Upload files », dossiers compris).
-2. Dans Settings → Pages, choisir « GitHub Actions » comme source.
-3. Le site se publie à chaque modification ; l'onglet Actions montre l'avancement.
-
-Attention : sur un dépôt public sans aucune modification pendant 60 jours, GitHub suspend la reconstruction quotidienne. Il suffit alors de la réactiver dans l'onglet Actions.

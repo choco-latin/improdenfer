@@ -1,27 +1,70 @@
 {% assign s = site.data.site %}
+
 <section id="contact" class="contact">
-  <div class="wrap">
-    <h2>Nous contacter</h2>
-    <div class="contact-grid">
-      <div>
-        <h3>Adresse</h3>
-        <p>{{ s.adresse | join: "<br>" }}</p>
-        <h3>E-mail</h3>
-        <p><a href="mailto:{{ s.email }}">{{ s.email }}</a></p>
-        {% include social.html %}
-      </div>
-      <form action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="{{ s.web3forms_key }}">
-        <input type="hidden" name="subject" value="Message depuis improdenfer.com">
-        <input type="checkbox" name="botcheck" class="hidden" tabindex="-1">
-        <label>Prénom *<input name="prenom" required></label>
-        <label>Nom de famille *<input name="nom" required></label>
-        <label>E-mail *<input type="email" name="email" required></label>
-        <label>Téléphone<input type="tel" name="telephone"></label>
-        <label class="full">Message<textarea name="message" rows="5"></textarea></label>
-        <button class="btn-light full">Envoyer</button>
-      </form>
+    <div class="wrap">
+
+        <h2>Nous contacter</h2>
+
+        <div class="contact-grid">
+
+            <!-- Coordonnées (modifiables dans _data/site.yml) -->
+            <div>
+                <h3>Adresse</h3>
+                <p>{{ s.adresse | join: "<br>" }}</p>
+
+                <h3>E-mail</h3>
+                <p>
+                    <a href="mailto:{{ s.email }}">{{ s.email }}</a>
+                </p>
+
+                {% include social.html %}
+            </div>
+
+            <!-- Formulaire envoyé par Web3Forms -->
+            <form action="https://api.web3forms.com/submit" method="POST">
+
+                <input type="hidden" name="access_key" value="{{ s.web3forms_key }}">
+                <input type="hidden" name="subject" value="Message depuis improdenfer.com">
+
+                <!-- Piège anti-spam, invisible pour les humains -->
+                <input type="checkbox" name="botcheck" class="hidden" tabindex="-1">
+
+                <label>
+                    Prénom *
+                    <input name="prenom" required>
+                </label>
+
+                <label>
+                    Nom de famille *
+                    <input name="nom" required>
+                </label>
+
+                <label>
+                    E-mail *
+                    <input type="email" name="email" required>
+                </label>
+
+                <label>
+                    Téléphone
+                    <input type="tel" name="telephone">
+                </label>
+
+                <label class="full">
+                    Message
+                    <textarea name="message" rows="5"></textarea>
+                </label>
+
+                <button class="btn-light full">Envoyer</button>
+
+            </form>
+
+        </div>
+
+        <iframe class="map"
+                title="Carte"
+                loading="lazy"
+                src="https://maps.google.com/maps?q={{ s.carte | url_encode }}&output=embed">
+        </iframe>
+
     </div>
-    <iframe class="map" loading="lazy" title="Carte" src="https://maps.google.com/maps?q={{ s.carte | url_encode }}&output=embed"></iframe>
-  </div>
 </section>

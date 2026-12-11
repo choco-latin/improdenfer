@@ -4,6 +4,9 @@ pages:
   stage: deploy
   script:
     - bundle install
+    - |
+      url=$(sed -n 's/^instagram_feed: *//p' _data/site.yml | tr -d '"')
+      curl -fsSL "$url" -o /tmp/feed.json && mv /tmp/feed.json _data/instagram_feed.json || echo "Flux Instagram indisponible"
     - JEKYLL_ENV=production bundle exec jekyll build -d public
   artifacts:
     paths:

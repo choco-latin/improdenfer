@@ -1,100 +1,608 @@
+/* ==========================================================
+   Impro d'Enfer : feuille de style
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   Couleurs et polices
+   Changer une couleur ici la change sur tout le site.
+   ---------------------------------------------------------- */
+
 :root {
-  --ink: #1f1f1f; --panel: #333; --brick: #8e2e1a; --flame: #cc4125;
-  --white: #fff;
-  --display: "Montserrat", "Arial Black", sans-serif;
-  --body: "Jost", "Futura", "Helvetica Neue", sans-serif;
+    --ink:   #1f1f1f;   /* fond sombre principal */
+    --panel: #333333;   /* fond des blocs gris */
+    --brick: #8e2e1a;   /* rouge brique du bloc contact */
+    --flame: #cc4125;   /* rouge-orangé des boutons */
+    --white: #ffffff;
+
+    --display: "Montserrat", "Arial Black", sans-serif;
+    --body:    "Jost", "Futura", "Helvetica Neue", sans-serif;
 }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--ink); color: var(--white); font: 300 1.125rem/1.6 var(--body); }
-a { color: inherit; }
-img { max-width: 100%; display: block; }
-h1, h2, h3, .kicker { font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .22em; line-height: 1.2; margin: 0 0 .5em; }
-h1 { font-size: clamp(2rem, 8vw, 5rem); }
-h2 { font-size: clamp(1.5rem, 5vw, 2.4rem); }
-h3 { font-size: 1.3rem; margin-top: 1.2em; }
-.kicker { font-size: 1rem; }
-.hidden { display: none; }
-.small { font-size: .85rem; opacity: .8; }
 
-/* Header */
-.site-header { position: absolute; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; }
-.logo img { width: 110px; }
-.nav { display: flex; align-items: center; gap: 2.5rem; }
-.nav a { font: 800 .8rem var(--display); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; }
-.nav a.active, .nav a:hover { color: var(--flame); }
-.social { display: inline-flex; gap: 1.2rem; }
-.social svg { width: 30px; height: 30px; fill: currentColor; }
-.social svg[fill="none"] { fill: none; }
-.burger { display: none; background: none; border: 0; width: 44px; height: 44px; cursor: pointer; }
-.burger span, .burger span::before, .burger span::after { display: block; height: 3px; background: #fff; border-radius: 2px; position: relative; content: ""; }
-.burger span::before { top: -11px; } .burger span::after { top: 8px; }
 
-/* Hero */
-.hero { min-height: 100vh; padding: 9rem 1rem 4rem; text-align: center; background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)), url("../images/hero.jpg") center/cover fixed; }
-.hero-short { min-height: 0; padding-bottom: 3rem; }
-.hero-short p { max-width: 60ch; margin-inline: auto; }
-.hero-logo { display: none; width: 200px; margin: 0 auto 1rem; }
-.hero h2 { margin-top: 4rem; }
-.lead { font-size: clamp(1.3rem, 3vw, 1.8rem); margin: 0 0 1.5rem; }
-.btn, .btn-light { display: inline-block; padding: .6em 1.6em; border-radius: 2em; background: var(--flame); color: #fff; text-decoration: none; font: 400 1.1rem var(--body); border: 0; cursor: pointer; }
-.btn:hover { background: #b2341b; }
-.btn-light { background: #fff; color: var(--brick); border-radius: 8px; }
+/* ----------------------------------------------------------
+   Base
+   ---------------------------------------------------------- */
 
-/* Instagram carousel */
-.insta { margin-top: 2rem; }
-.insta-track { display: none; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; }
-.insta.loaded .insta-track { display: flex; }
-.insta.loaded .insta-load, .insta.loaded .small { display: none; }
-.insta-item { flex: 0 0 min(320px, 85vw); scroll-snap-align: start; }
+* {
+    box-sizing: border-box;
+}
 
-/* Sections */
-.dark { background: var(--ink); padding: 4rem 1.25rem; }
-.center { text-align: center; }
-.mini-logo { width: 140px; margin: 0 auto 2rem; }
-.framaform { width: 100%; max-width: 720px; height: 620px; border: 0; background: #fff; display: block; margin: 2rem auto 0; }
-.split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; background: var(--panel); text-align: center; }
-.split img { border: 2rem solid #f2f0ec; }
-.split.reverse > p { order: 2; }
-.split p { max-width: 45ch; margin-inline: auto; }
-.prose { max-width: 75ch; margin: 0 auto; }
+body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--white);
+    font-family: var(--body);
+    font-weight: 300;
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
 
-/* Events */
-.events { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; padding: 2rem 1.25rem 4rem; }
-.event { display: grid; grid-template-columns: 1fr 1fr; background: #5a5a5a; }
-.event-info { padding: 1.5rem; font-size: 1rem; display: flex; flex-direction: column; gap: .5rem; }
-.event-date { font-size: 1.2rem; flex: 1; }
-.event-info .btn { align-self: start; }
-.event img { width: 100%; height: 100%; object-fit: cover; }
+a {
+    color: inherit;
+}
 
-/* Contact */
-.contact { background: var(--brick); padding: 4rem 1.25rem; }
-.wrap { max-width: 1100px; margin: 0 auto; }
-.contact-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-label { display: flex; flex-direction: column; gap: .3rem; }
-.full { grid-column: 1 / -1; }
-input, textarea { background: transparent; border: 2px solid #fff; border-radius: 8px; color: #fff; font: inherit; padding: .6rem; }
-.map { width: 100%; height: 320px; border: 0; margin-top: 3rem; }
+img {
+    display: block;
+    max-width: 100%;
+}
 
-/* Footer */
-.site-footer { background: #000; text-align: center; padding: 2rem 1rem; display: flex; flex-direction: column; gap: .6rem; }
-.site-footer a { text-decoration: none; }
+:focus-visible {
+    outline: 3px solid var(--flame);
+    outline-offset: 3px;
+}
 
-:focus-visible { outline: 3px solid var(--flame); outline-offset: 3px; }
+.hidden {
+    display: none;
+}
 
-/* Mobile */
+.small {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+
+/* ----------------------------------------------------------
+   Titres
+   ---------------------------------------------------------- */
+
+h1,
+h2,
+h3,
+.kicker {
+    margin: 0 0 0.5em;
+    font-family: var(--display);
+    font-weight: 800;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+}
+
+h1 {
+    font-size: clamp(2rem, 8vw, 5rem);
+}
+
+h2 {
+    font-size: clamp(1.5rem, 5vw, 2.4rem);
+}
+
+h3 {
+    margin-top: 1.2em;
+    font-size: 1.3rem;
+}
+
+.kicker {
+    font-size: 1rem;
+}
+
+
+/* ----------------------------------------------------------
+   En-tête et menu
+   ---------------------------------------------------------- */
+
+.site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+}
+
+.logo img {
+    width: 110px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.nav a {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.nav a.active,
+.nav a:hover {
+    color: var(--flame);
+}
+
+/* Icônes Facebook et Instagram */
+.social {
+    display: inline-flex;
+    gap: 1.2rem;
+}
+
+.social svg {
+    width: 30px;
+    height: 30px;
+    fill: currentColor;
+}
+
+.social svg[fill="none"] {
+    fill: none;
+}
+
+/* Bouton « burger » : visible uniquement sur mobile */
+.burger {
+    display: none;
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.burger span,
+.burger span::before,
+.burger span::after {
+    content: "";
+    position: relative;
+    display: block;
+    height: 3px;
+    background: var(--white);
+    border-radius: 2px;
+}
+
+.burger span::before {
+    top: -11px;
+}
+
+.burger span::after {
+    top: 8px;
+}
+
+
+/* ----------------------------------------------------------
+   Bandeau d'accueil (photo de fond)
+   ---------------------------------------------------------- */
+
+.hero {
+    min-height: 100vh;
+    padding: 9rem 1rem 4rem;
+    text-align: center;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        url("../images/hero.jpg") center / cover fixed;
+}
+
+.hero h2 {
+    margin-top: 4rem;
+}
+
+/* Version courte du bandeau, pour les autres pages */
+.hero-short {
+    min-height: 0;
+    padding-bottom: 3rem;
+}
+
+.hero-short h1 {
+    font-size: clamp(1.6rem, 5vw, 3.2rem);
+}
+
+.hero-short p {
+    max-width: 60ch;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Grand logo : visible uniquement sur mobile */
+.hero-logo {
+    display: none;
+    width: 200px;
+    margin: 0 auto 1rem;
+}
+
+.lead {
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+}
+
+
+/* ----------------------------------------------------------
+   Boutons
+   ---------------------------------------------------------- */
+
+.btn,
+.btn-light {
+    display: inline-block;
+    padding: 0.6em 1.6em;
+    border: 0;
+    border-radius: 2em;
+    background: var(--flame);
+    color: var(--white);
+    font-family: var(--body);
+    font-size: 1.1rem;
+    font-weight: 400;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #b2341b;
+}
+
+/* Bouton blanc « Envoyer » du formulaire de contact */
+.btn-light {
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--brick);
+}
+
+
+/* ----------------------------------------------------------
+   Carrousel Instagram
+   ---------------------------------------------------------- */
+
+.insta-row {
+    display: flex;
+    align-items: start;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-bottom: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+
+.insta-card {
+    flex: 0 0 min(300px, 75vw);
+    scroll-snap-align: start;
+}
+
+.insta-card img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+
+/* ----------------------------------------------------------
+   Blocs de contenu
+   ---------------------------------------------------------- */
+
+.dark {
+    padding: 4rem 1.25rem;
+    background: var(--ink);
+}
+
+.center {
+    text-align: center;
+}
+
+.mini-logo {
+    width: 140px;
+    margin: 0 auto 2rem;
+}
+
+/* Formulaires Framaforms intégrés (newsletter) */
+.framaform {
+    display: block;
+    width: 100%;
+    max-width: 720px;
+    height: 620px;
+    margin: 2rem auto 0;
+    border: 0;
+    background: var(--white);
+}
+
+/* Blocs image + texte de « Nous rejoindre » */
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    background: var(--panel);
+    text-align: center;
+}
+
+.split img {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.split.reverse > p {
+    order: 2;
+}
+
+.split p {
+    max-width: 45ch;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Pages de texte (mentions légales, etc.) */
+.prose {
+    max-width: 75ch;
+    margin: 0 auto;
+}
+
+
+/* ----------------------------------------------------------
+   Page Spectacles
+   ---------------------------------------------------------- */
+
+.events {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    padding: 2rem 1.25rem 4rem;
+}
+
+.event {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #5a5a5a;
+}
+
+.event-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    font-size: 1rem;
+}
+
+.event-date {
+    flex: 1;
+    font-size: 1.2rem;
+}
+
+.event-info .btn {
+    align-self: start;
+}
+
+.event img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* ----------------------------------------------------------
+   Bloc contact
+   ---------------------------------------------------------- */
+
+.contact {
+    padding: 4rem 1.25rem;
+    background: var(--brick);
+}
+
+.wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+/* Champ qui prend toute la largeur du formulaire */
+.full {
+    grid-column: 1 / -1;
+}
+
+input,
+textarea {
+    padding: 0.6rem;
+    border: 2px solid var(--white);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--white);
+    font: inherit;
+}
+
+.map {
+    width: 100%;
+    height: 320px;
+    margin-top: 3rem;
+    border: 0;
+}
+
+
+/* ----------------------------------------------------------
+   Page Qui sommes-nous ?
+   ---------------------------------------------------------- */
+
+.story {
+    text-align: center;
+}
+
+.story > p {
+    max-width: 70ch;
+    margin: 0 auto 2rem;
+}
+
+/* Une section sur deux est un peu plus claire */
+.story.alt {
+    background: var(--panel);
+}
+
+.photo-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.photo-row img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* La team démoniaque */
+.team {
+    text-align: center;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 2.5rem 2rem;
+    max-width: 1200px;
+    margin: 2rem auto 0;
+}
+
+.member {
+    margin: 0;
+}
+
+.member img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* La dernière carte affiche le logo sur fond gris */
+.member img.logo-card {
+    padding: 2.5rem;
+    background: var(--panel);
+    object-fit: contain;
+}
+
+.member h3 {
+    margin: 1rem 0 0.4rem;
+    font-size: 1.1rem;
+}
+
+.member p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+
+/* ----------------------------------------------------------
+   Pied de page
+   ---------------------------------------------------------- */
+
+.site-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 2rem 1rem;
+    background: #000000;
+    text-align: center;
+}
+
+.site-footer a {
+    text-decoration: none;
+}
+
+
+/* ----------------------------------------------------------
+   Mobile (écrans de moins de 800 px)
+   ---------------------------------------------------------- */
+
 @media (max-width: 800px) {
-  .site-header .logo { display: none; }
-  .site-header { justify-content: flex-end; }
-  .burger { display: block; z-index: 2; }
-  .nav { display: none; position: fixed; inset: 0; background: var(--ink); flex-direction: column; justify-content: center; gap: 2rem; }
-  .menu-open .nav { display: flex; }
-  .nav a { font-size: 1.1rem; }
-  .hero { background-attachment: scroll; padding-top: 3rem; }
-  .hero-logo { display: block; }
-  .hero-short { padding-top: 6rem; }
-  .split, .events, .contact-grid, form { grid-template-columns: 1fr; }
-  .split.reverse > p { order: 0; }
-  .event { grid-template-columns: 1fr; }
+
+    /* Menu : remplacé par le bouton burger */
+    .site-header {
+        justify-content: flex-end;
+    }
+
+    .site-header .logo {
+        display: none;
+    }
+
+    .burger {
+        display: block;
+        z-index: 2;
+    }
+
+    .nav {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        flex-direction: column;
+        justify-content: center;
+        gap: 2rem;
+        background: var(--ink);
+    }
+
+    .menu-open .nav {
+        display: flex;
+    }
+
+    .nav a {
+        font-size: 1.1rem;
+    }
+
+    /* Bandeau */
+    .hero {
+        padding-top: 3rem;
+        background-attachment: scroll;
+    }
+
+    .hero-logo {
+        display: block;
+    }
+
+    .hero-short {
+        padding-top: 6rem;
+    }
+
+    /* Tout passe sur une seule colonne */
+    .photo-row,
+    .split,
+    .events,
+    .event,
+    .contact-grid,
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    .split.reverse > p {
+        order: 0;
+    }
 }
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
