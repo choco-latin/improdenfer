@@ -1,0 +1,7 @@
+title: Impro d'Enfer
+description: "Troupe d'improvisation parisienne du 14e arrondissement. Matchs, cabarets et ateliers découverte."
+url: "https://www.improdenfer.com"
+baseurl: ""
+lang: fr
+timezone: Europe/Paris
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]

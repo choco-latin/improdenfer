@@ -1,0 +1,16 @@
+# Coordonnées et liens affichés sur tout le site
+adresse:
+  - 26 Rue Mouton Duvernet
+  - 75014, Paris
+email: improdenfer@gmail.com
+facebook: https://www.facebook.com/ImproDenfer/
+instagram: https://www.instagram.com/improdenfer/
+
+# Carte du bloc contact (texte recherché sur Google Maps)
+carte: "Annexe de la mairie du 14e arrondissement, Paris"
+
+# Lien du formulaire Framaforms de la newsletter
+newsletter: https://framaforms.org/A-REMPLACER
+
+# Clé Web3Forms (créée sur web3forms.com avec improdenfer@gmail.com)
+web3forms_key: A-REMPLACER

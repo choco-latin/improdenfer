@@ -1,0 +1,17 @@
+# Un bloc par événement. Les événements passés disparaissent tout seuls.
+# image : nom du fichier placé dans assets/images/spectacles/
+# reservation : lien Framaforms (laisser vide s'il n'y en a pas)
+
+- type: Match
+  date: 2026-12-12
+  horaires: 18h50 à 21h30
+  description: Quoi de mieux qu'un match endiablé pour égayer ta soirée ?
+  image: match-2026-12-12.jpg
+  reservation: https://framaforms.org/A-REMPLACER
+
+- type: Atelier Découverte
+  date: 2027-01-09
+  horaires: 15h30 à 17h30
+  description: Un atelier ouvert à tous pour découvrir l'improvisation.
+  image: atelier-2027-01-09.jpg
+  reservation:

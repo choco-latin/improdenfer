@@ -1,0 +1,12 @@
+{% assign s = site.data.site %}
+<header class="site-header">
+  <a class="logo" href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/logo.png' | relative_url }}" alt="Impro d'Enfer"></a>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+  <nav class="nav">
+    {% assign links = "/|Accueil,/nous-rejoindre/|Nous rejoindre,/spectacles/|Spectacles,/qui-sommes-nous/|Qui sommes-nous ?,#contact|Contact" | split: "," %}
+    {% for l in links %}{% assign p = l | split: "|" %}
+    <a href="{% if p[0] contains '#' %}{{ p[0] }}{% else %}{{ p[0] | relative_url }}{% endif %}"{% if page.url == p[0] %} class="active"{% endif %}>{{ p[1] }}</a>
+    {% endfor %}
+    {% include social.html %}
+  </nav>
+</header>
