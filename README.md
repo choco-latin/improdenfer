@@ -2,6 +2,8 @@
 
 Site statique Jekyll publié automatiquement sur GitLab Pages à chaque modification.
 
+[https://choco-latin.github.io/improdenfer/](https://choco-latin.github.io/improdenfer/)
+
 ## Modifier le contenu
 
 Tout ce qui change souvent est dans le dossier `_data/` :
