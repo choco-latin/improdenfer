@@ -21,7 +21,10 @@
             </div>
 
             <!-- Formulaire envoyé par Web3Forms -->
-            <form action="https://api.web3forms.com/submit" method="POST">
+            <form action="https://api.web3forms.com/submit"
+                  method="POST"
+                  data-succes="{{ s.formulaire_succes | escape }}"
+                  data-erreur="{{ s.formulaire_erreur | escape }}">
 
                 <input type="hidden" name="access_key" value="{{ s.web3forms_key }}">
                 <input type="hidden" name="subject" value="Message depuis improdenfer.com">
@@ -55,6 +58,9 @@
                 </label>
 
                 <button class="btn-light full">Envoyer</button>
+
+                <!-- Message de confirmation ou d'erreur, rempli par main.js -->
+                <p class="form-status full" role="status" aria-live="polite"></p>
 
             </form>
 

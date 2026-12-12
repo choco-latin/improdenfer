@@ -15,5 +15,12 @@ carte: "Annexe de la mairie du 14e arrondissement, Paris"
 # Lien du formulaire Framaforms de la newsletter
 newsletter: https://framaforms.org/A-REMPLACER
 
-# Clé Web3Forms (créée sur web3forms.com avec improdenfer@gmail.com)
+# Clé Web3Forms. C'est la clé qui décide de l'adresse qui reçoit les messages
+# du formulaire de contact : celle saisie sur web3forms.com à sa création.
+# Cette clé est faite pour être publique, elle peut rester dans le dépôt.
 web3forms_key: 37d50796-a057-4a3d-92ca-8094c21cefcb
+
+
+# Messages affichés sous le formulaire de contact après l'envoi
+formulaire_succes: "Message bien reçu, nous te répondrons rapidement !"
+formulaire_erreur: "Le message n'a pas pu être envoyé. Écris-nous directement par e-mail."
