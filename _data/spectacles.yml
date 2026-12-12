@@ -5,14 +5,21 @@
 # date        : AAAA-MM-JJ
 # horaires    : texte libre, par exemple 18h50 à 21h30
 # image       : nom de l'affiche placée dans assets/images/spectacles/
-# reservation : lien du formulaire Framaforms (laisser vide s'il n'y en a pas :
-#               le bouton « Réserver » n'apparaît alors pas)
+# lieu        : nom court d'un lieu défini dans lieux.yml (mvac, annexe, moulincafe...)
+# reservation : lien du formulaire Framaforms. Laisser vide tant qu'il n'existe pas :
+#               la page affiche alors un message à la place du formulaire.
+# tarif       : (facultatif) prix de cet événement seulement, en euros. Sans cette ligne,
+#               le prix par défaut de reservation.yml s'applique à son type.
+# reservation : mettre  non  pour un événement sans réservation (affiche « Pas de réservation nécessaire ! »).
+# reservation_texte : (facultatif) message affiché à la place du formulaire, par exemple
+#               « Pas de réservation nécessaire ! »
 
 - type: Match
   date: 2026-12-12
   horaires: 18h50 à 21h30
   description: Le dernier match de l'année 2026 !
   image: 2026-12-12.jpg
+  lieu: annexe
   reservation:
 
 - type: Cabaret
@@ -20,6 +27,7 @@
   horaires: 18h50 à 21h30
   description: La bonne résolution de 2027, venir à tous les spectacles Impro D'Enfer !
   image: 2027-01-09-cabaret.jpg
+  lieu: mvac
   reservation:
 
 - type: Atelier Découverte
@@ -27,6 +35,7 @@
   horaires: 15h30 à 17h45
   description: Un atelier ouvert à tous pour découvrir l'improvisation
   image: 2027-01-09-atelier.jpg
+  lieu: mvac
   reservation:
 
 - type: Cabaret
@@ -34,6 +43,7 @@
   horaires: 18h50 à 21h30
   description: Il fait froid ? Vient réchauffer ton coeur avec les Impro d'Enfer !
   image: 2027-02-06-cabaret.jpg
+  lieu: mvac
   reservation:
 
 - type: Atelier Découverte
@@ -41,6 +51,7 @@
   horaires: 15h30 à 17h30
   description: Un atelier ouvert à tous pour découvrir l'improvisation
   image: 2027-02-06-atelier.jpg
+  lieu: mvac
   reservation:
 
 - type: Match
@@ -48,6 +59,7 @@
   horaires: 18h50 à 21h30
   description: Allez viens, on va bien rigoler !
   image: 2027-02-27.jpg
+  lieu: mvac
   reservation:
 
 - type: Atelier Découverte
@@ -55,6 +67,7 @@
   horaires: 15h30 à 17h30
   description: Un atelier ouvert à tous pour découvrir l'improvisation
   image: 2027-03-06-atelier.jpg
+  lieu: mvac
   reservation:
 
 - type: Match
@@ -62,6 +75,7 @@
   horaires: 18h50 à 21h30
   description: Allez viens, ca va être chouette
   image: 2027-03-06-match.jpg
+  lieu: mvac
   reservation:
 
 - type: Match
@@ -69,6 +83,7 @@
   horaires: 18h50 à 21h30
   description: Impro d'Enfer affronte La Cible de Rennes !!
   image: 2027-03-20.jpg
+  lieu: mvac
   reservation:
 
 - type: Atelier Découverte
@@ -76,6 +91,7 @@
   horaires: 15h30 à 17h30
   description: Un atelier ouvert à tous pour découvrir l'improvisation
   image: 2027-04-03-atelier.jpg
+  lieu: mvac
   reservation:
 
 - type: Cabaret
@@ -83,6 +99,7 @@
   horaires: 18h50 à 21h30
   description: Pourquoi hésiter quand on sait qu'on va bien rigoler ?
   image: 2027-04-03-cabaret.jpg
+  lieu: mvac
   reservation:
 
 - type: Match
@@ -90,6 +107,7 @@
   horaires: 19h00 à 21h30
   description: Quand est-ce que tu auras l'occasion de voir un démon et un ours s'affronter ?
   image: 2027-04-24.jpg
+  lieu: mvac
   reservation:
 
 - type: Tournoi
@@ -97,6 +115,7 @@
   horaires: 19h30 à 22h30
   description: Parce qu'un match ce n'est pas assez, on vous en donne 3 !
   image: 2027-05-29.jpg
+  lieu: mvac
   reservation:
 
 - type: Atelier Découverte
@@ -104,6 +123,7 @@
   horaires: 15h30 à 17h30
   description: Un atelier ouvert à tous pour découvrir l'improvisation
   image: 2027-06-05-atelier.jpg
+  lieu: mvac
   reservation:
 
 - type: Cabaret
@@ -111,6 +131,7 @@
   horaires: 18h50 à 21h30
   description: Wow mais elle est passée vite cette année ?!
   image: 2027-06-05-cabaret.jpg
+  lieu: mvac
   reservation:
 
 - type: Match
@@ -118,4 +139,5 @@
   horaires: 19h00 à 21h30
   description: Le dernier match de la Saison !! Pas de réservation nécessaire !
   image: 2027-06-12.jpg
-  reservation:
+  lieu: moulincafe
+  reservation: non

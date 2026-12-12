@@ -64,3 +64,12 @@ les enregistrements DNS indiqués par la plateforme.
 
     bundle install
     bundle exec jekyll serve
+
+
+## Événements, lieux et tarifs
+
+- **`_data/spectacles.yml`** : un bloc par événement. Champs : `date`, `type`, `horaires`, `description`, `image`, `lieu` (clé de `lieux.yml`), `reservation` (lien Framaforms, laisser vide tant que les réservations ne sont pas ouvertes). Optionnels : `tarif` (remplace le prix par défaut, `0` = « Gratuit ») et `reservation_texte` (remplace le message sous « Réservation »).
+- **`_data/lieux.yml`** : chaque lieu est écrit une seule fois (nom, adresse, accès). La carte Google Maps de la page événement est générée à partir de l'adresse.
+- **`_data/reservation.yml`** : prix par défaut selon le type d'événement (Atelier Découverte 10, Cabaret 6, Match 6) et phrases de paiement / confirmation.
+- Chaque événement a automatiquement sa page : `/spectacles/AAAA-MM-JJ-type/` (générée par `_plugins/evenements.rb`, modèle dans `_layouts/evenement.html`).
+- `404.html` : page « Page introuvable » avec un lien vers les spectacles.

@@ -20,8 +20,8 @@ permalink: /spectacles/
 {% endcomment %}
 
 {% assign today = site.time | date: "%Y-%m-%d" %}
-{% assign mois  = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," %}
 
+{% comment %} Clé de tri : date + numéro d'ordre dans le fichier (garde l'ordre à date égale) {% endcomment %}
 {% assign keys = "" | split: "" %}
 {% for e in site.data.spectacles %}
     {% capture k %}{{ e.date | date: "%Y-%m-%d" }}-{{ forloop.index | prepend: "000" | slice: -3, 3 }}{% endcapture %}
@@ -37,35 +37,37 @@ permalink: /spectacles/
 
         {% if jour >= today %}
 
-            {% assign idx = k | slice: 11, 3 | plus: 0 | minus: 1 %}
-            {% assign e   = site.data.spectacles[idx] %}
-            {% assign m   = e.date | date: "%-m" | minus: 1 %}
+            {% assign idx   = k | slice: 11, 3 | plus: 0 | minus: 1 %}
+            {% assign e     = site.data.spectacles[idx] %}
+            {% assign lieu  = site.data.lieux[e.lieu] %}
 
-            <article class="event">
+            <a class="event" href="{{ e.url | relative_url }}">
+
+                <img src="{{ '/assets/images/spectacles/' | append: e.image | relative_url }}"
+                     alt="Affiche : {{ e.type }} du {% include date-fr.html date=e.date annee=true %}"
+                     loading="lazy">
 
                 <div class="event-info">
 
-                    <p>{{ e.type }}</p>
+                    <p class="event-type">{{ e.type }}</p>
 
                     <p class="event-date">
-                        {{ e.date | date: "%d" }} {{ mois[m] | capitalize }} {{ e.date | date: "%Y" }}
+                        {% include date-fr.html date=e.date annee=true %}
                         <br>
                         <em>de {{ e.horaires }}</em>
                     </p>
 
+                    {% if lieu %}
+                        <p class="event-place">{{ lieu.nom }}</p>
+                    {% endif %}
+
                     <p>{{ e.description }}</p>
 
-                    {% if e.reservation %}
-                        <a class="btn" href="{{ e.reservation }}">Réserver</a>
-                    {% endif %}
+                    <span class="btn">Voir et réserver</span>
 
                 </div>
 
-                <img src="{{ '/assets/images/spectacles/' | append: e.image | relative_url }}"
-                     alt="Affiche : {{ e.type }} du {{ e.date | date: '%d/%m/%Y' }}"
-                     loading="lazy">
-
-            </article>
+            </a>
 
         {% endif %}
 

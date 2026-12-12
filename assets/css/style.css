@@ -348,43 +348,116 @@ h3 {
 
 
 /* ----------------------------------------------------------
-   Page Spectacles
+   Page Spectacles : liste des cartes
    ---------------------------------------------------------- */
 
 .events {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
     padding: 2rem 1.25rem 4rem;
 }
 
+/* Une carte = l'affiche en haut, le texte en dessous. Toute la carte est cliquable. */
 .event {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: #5a5a5a;
+    display: flex;
+    flex-direction: column;
+    background: var(--panel);
+    border-radius: 12px;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+}
+
+.event:hover,
+.event:focus-visible {
+    background: #404040;
+}
+
+.event img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
 }
 
 .event-info {
     display: flex;
     flex-direction: column;
+    flex: 1;
     gap: 0.5rem;
-    padding: 1.5rem;
+    padding: 1.25rem 1.5rem 1.5rem;
     font-size: 1rem;
 }
 
+.event-info p {
+    margin: 0;
+}
+
+.event-type {
+    font-family: var(--display);
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
 .event-date {
-    flex: 1;
     font-size: 1.2rem;
 }
 
-.event-info .btn {
-    align-self: start;
+.event-place {
+    opacity: 0.85;
 }
 
-.event img {
+/* Le bouton reste collé en bas de la carte */
+.event-info .btn {
+    align-self: start;
+    margin-top: auto;
+}
+
+
+/* ----------------------------------------------------------
+   Page d'un événement
+   ---------------------------------------------------------- */
+
+.event-page-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 420px) 1fr;
+    gap: 3rem;
+    align-items: start;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.event-poster {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    border-radius: 12px;
+}
+
+.event-details h2 {
+    letter-spacing: 0.12em;
+}
+
+.event-meta {
+    margin-top: 0;
+    font-size: 1.2rem;
+    font-style: italic;
+}
+
+.access-list {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.event-booking {
+    background: var(--panel);
+}
+
+.event-map .map {
+    display: block;
+    margin-top: 0;
+    height: 380px;
 }
 
 
@@ -615,8 +688,7 @@ textarea {
     /* Tout passe sur une seule colonne */
     .photo-row,
     .split,
-    .events,
-    .event,
+    .event-page-grid,
     .contact-grid,
     form {
         grid-template-columns: 1fr;
