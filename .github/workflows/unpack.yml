@@ -21,8 +21,29 @@ jobs:
         run: |
           z=$(ls *.zip 2>/dev/null | head -1)
           [ -n "$z" ] || exit 0
-          unzip -q -o "$z" -x "*/.github/*" -d /tmp/x
-          cp -r /tmp/x/*/. .
+
+          # Les fichiers .github ne sont jamais copiés (GitHub l'interdit)
+          unzip -q -o "$z" -x "*/.github/*" ".github/*" -d /tmp/x
+
+          # Le zip peut contenir un dossier unique au sommet, ou directement le site
+          if [ "$(ls -A /tmp/x | wc -l)" = "1" ] && [ -d "$(ls -d /tmp/x/* | head -1)" ]; then
+            src=$(ls -d /tmp/x/* | head -1)
+          else
+            src=/tmp/x
+          fi
+          cp -r "$src"/. .
+
+          # Optionnel : _supprimer.txt liste des fichiers à supprimer (un chemin par ligne)
+          if [ -f _supprimer.txt ]; then
+            grep -v '^#' _supprimer.txt | while IFS= read -r f; do
+              case "$f" in ""|/*|*..*|.git*|*.zip) continue ;; esac
+              git rm -rq --ignore-unmatch -- "$f"
+              rm -rf -- "./$f"
+            done
+            git rm -q --ignore-unmatch _supprimer.txt
+            rm -f _supprimer.txt
+          fi
+
           git rm -q "$z"
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
