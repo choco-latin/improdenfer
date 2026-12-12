@@ -4,4 +4,4 @@ url: "https://www.improdenfer.com"
 baseurl: ""
 lang: fr
 timezone: Europe/Paris
-exclude: [README.md, Gemfile, Gemfile.lock, vendor]
+exclude: [README.md, Gemfile, Gemfile.lock, vendor, scripts, "*.zip"]

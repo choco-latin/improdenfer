@@ -18,9 +18,7 @@ Directeur ou directrice de la publication : [À COMPLÉTER : nom et prénom]
 
 ## Hébergement
 
-Ce site est hébergé par GitHub Pages, un service de GitHub, Inc.,
-88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis
-(<https://github.com>).
+{{ site.data.hebergeur.texte | markdownify }}
 
 
 ## Propriété intellectuelle

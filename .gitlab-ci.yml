@@ -1,15 +1,58 @@
+# ---------------------------------------------------------------------------
+# GitLab CI (Framagit) : deux étapes.
+#
+#   1. « deballer »  : si un .zip est déposé à la racine, le déballe et
+#                      enregistre le résultat (voir scripts/deballer.sh).
+#                      Nécessite la variable CI/CD DEBALLAGE_TOKEN (voir README).
+#   2. « pages »     : construit le site Jekyll et le publie sur GitLab Pages.
+#
+# La publication a lieu à chaque modification de la branche principale, et
+# chaque nuit grâce à une « planification » (Build → Pipeline schedules).
+# ---------------------------------------------------------------------------
+
 image: ruby:3.3
+
+stages:
+  - deballer
+  - deploy
+
+# Le commit créé par le déballage s'appelle « Déballage du site » : c'est ce nom
+# qui permet de distinguer « un zip vient d'être déposé » de « le zip vient
+# d'être déballé ».
+
+deballer:
+  stage: deballer
+  variables:
+    GIT_DEPTH: "0"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_MESSAGE !~ /^Déballage du site/
+      changes:
+        - "*.zip"
+  script:
+    - |
+      if [ -z "$DEBALLAGE_TOKEN" ]; then
+        echo "ERREUR : la variable DEBALLAGE_TOKEN n'est pas définie (voir README)."
+        exit 1
+      fi
+    - git checkout -B "$CI_COMMIT_BRANCH"
+    - bash scripts/deballer.sh
+    - git push "https://deballage:${DEBALLAGE_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" "HEAD:${CI_COMMIT_BRANCH}"
 
 pages:
   stage: deploy
+  rules:
+    # Un zip vient d'être déposé : on ne publie pas, le déballage va créer un
+    # nouveau commit qui lancera la publication.
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_MESSAGE !~ /^Déballage du site/
+      changes:
+        - "*.zip"
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   script:
     - bundle install
-    - |
-      url=$(sed -n 's/^instagram_feed: *//p' _data/site.yml | tr -d '"')
-      curl -fsSL "$url" -o /tmp/feed.json && mv /tmp/feed.json _data/instagram_feed.json || echo "Flux Instagram indisponible"
+    - bash scripts/instagram.sh
     - JEKYLL_ENV=production bundle exec jekyll build -d public
+  pages: true          # publie le dossier « public »
   artifacts:
     paths:
       - public
-  rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

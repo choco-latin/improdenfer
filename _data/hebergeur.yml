@@ -1,0 +1,11 @@
+# Texte de la rubrique « Hébergement » des mentions légales.
+# À modifier si le site change d'hébergeur (GitHub, GitLab, Framagit…).
+# Le texte accepte le Markdown (liens, retours à la ligne).
+
+texte: |
+  Ce site est hébergé par **Framasoft** (service Framagit, GitLab Pages),
+  association loi 1901 déclarée en sous-préfecture d'Arles le 2 décembre 2003
+  sous le numéro 0132007842.
+
+  Association Framasoft, c/o Locaux Motiv, 10 bis rue Jangot, 69007 Lyon, France
+  (<https://framasoft.org>).
