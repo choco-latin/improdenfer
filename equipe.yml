@@ -1,0 +1,97 @@
+# La team démoniaque : un bloc par personne, dans l'ordre d'affichage.
+# photo : nom du fichier placé dans assets/images/equipe/ (photo carrée de préférence)
+
+- nom: Isabelle
+  photo: isabelle.jpg
+  texte: >-
+    Arbitre intraitable, elle kiffe les punchlines et les belles histoires.
+    Fan de catégories, de rencontres et d’un brin de poésie, pour elle,
+    l’impro c’est la magie du collectif et l’alter avant l’égo.
+
+- nom: Charlotte
+  photo: charlotte.jpg
+  texte: >-
+    En tant que ministre chargée de la gestion de l’espace et du lâcher prise,
+    Charlotte aime jouer, construire, accepter, écouter, oser et s’amuser 😁
+
+- nom: Adrien
+  photo: adrien.jpg
+  texte: >-
+    Se demande toujours pourquoi aucun règlement de l'impro n'impose à minima
+    cinq catégories Soap Opera par match !
+
+- nom: David
+  photo: david.jpg
+  texte: >-
+    Il fait du mauvais jeu de mot une discipline à part entière, et aucune
+    réplique n'échappe à sa répartie calembouresque ! Spécialiste des grimaces
+    régressives, il sait aussi ronronner comme un gros chat.
+
+- nom: Clémence
+  photo: clemence.jpg
+  texte: >-
+    Capable de passer du rire aux larmes en un claquement de doigts, elle est
+    sur la liste des nominés pour recevoir l'oscar de la meilleure
+    interprétation du vent. 🌬️
+
+- nom: Amélie
+  photo: amelie.jpg
+  texte: >-
+    Après un mémoire sur le sujet, la théorie et la pratique de l'impro n'ont
+    plus de secret pour elle ! Elle compte d'ailleurs prêter allégeance à
+    Mark Jane
+
+- nom: Agathe
+  photo: agathe.jpg
+  texte: >-
+    Sa devise : Un thème est un thème, vous en faites ce que vous en VOULEZ !!
+
+- nom: Bertrand
+  photo: bertrand.jpg
+  texte: >-
+    Si tu vois une patinoire, alors c'est que l'impro n'était pas si bonne
+    que ça !
+
+- nom: Blandine
+  photo: blandine.jpg
+  texte: >-
+    Vous avez dit "grain de folie" ? Ca tombe bien, Blandine en a tout un
+    champ !!
+
+- nom: Lara
+  photo: lara.jpg
+  texte: >-
+    Du carré hollandais au long format, la seule chose qui l'effraie vraiment :
+    la fin de la saison
+
+- nom: Delphine
+  photo: delphine.jpg
+  texte: >-
+    Pétillante et capable d'incarner des personnages tous plus réalistes les
+    uns que les autres, (qui ne connaît pas Coco de la compta ??) elle
+    enflamme toutes les scènes sur lesquelles elle se produit ! 🔥
+
+- nom: Aurélie
+  photo: aurelie.jpg
+  texte: >-
+    "Amegral" est le mot parfait pour la décrire : à la fois joviale, amicale
+    et un peu fofolle. Préparez-vous à des scénarios pour le moins
+    originaux ...
+
+- nom: Nicolas
+  photo: nicolas.jpg
+  texte: >-
+    Du contrôleur des impôts au trader haute fréquence, il dispose d'un
+    répertoire de personnage quasiment sans limite tant qu'il y a de l'argent
+    à se faire.
+
+- nom: Olivier
+  photo: olivier.jpg
+  texte: >-
+    Après sa tentative ratée de devenir président du monde, il s'est rabattu
+    sur l'impro, seul pays où son grain de folie est admis...
+
+- nom: Mathieu
+  photo: mathieu.jpg
+  texte: >-
+    Classique dans les catégories, déjanté dans sa tête et accrobate sur scène

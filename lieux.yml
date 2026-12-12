@@ -1,0 +1,28 @@
+# Les lieux où se déroulent les événements, saisis une fois pour toutes.
+# Dans spectacles.yml, un événement n'indique que le nom court (la clé ci-dessous),
+# par exemple « lieu: mvac », et la page retrouve tout le reste ici.
+#
+# Pour ajouter un lieu : copier un bloc, changer la clé et les informations.
+
+mvac:
+  nom: Maison de la vie associative et citoyenne du 14e
+  adresse: 76 Rue Daguerre, 75014 Paris
+  acces:
+    - "Métro ligne 13 : Gaîté"
+    - "Métro 4, métro 6 ou RER B : Denfert-Rochereau"
+    - "Bus 59 ou bus 88 : Froidevaux - Gassendi"
+
+annexe:
+  nom: Annexe de la mairie du 14e
+  adresse: 26 Rue Mouton Duvernet, 75014 Paris
+  acces:
+    - "Métro 4 : Mouton-Duvernet"
+    - "Métro 6 ou RER B : Denfert-Rochereau"
+    - "Bus 92 : Mairie du 14e"
+
+moulincafe:
+  nom: Le Moulin à Café
+  adresse: 8 Rue Sainte-Léonie, 75014 Paris
+  acces:
+    - "Métro 13 : Pernety"
+    - "Bus 58 ou bus 59 : Pernety"

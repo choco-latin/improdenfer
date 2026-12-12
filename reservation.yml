@@ -1,0 +1,16 @@
+# Prix par défaut selon le type d'événement, et textes de la page de réservation.
+#
+# Pour un événement au prix différent, ajouter « tarif: 8 » dans son bloc de
+# spectacles.yml : il remplace le prix par défaut. « tarif: 0 » affiche « Gratuit ».
+# Un type absent de cette liste (un nouveau type d'événement, par exemple) n'affiche aucun prix,
+# sauf si l'événement a son propre « tarif ».
+
+tarifs:
+  Atelier Découverte: 10
+  Cabaret: 6
+  Match: 6
+  Tournoi: 6
+
+paiement: "À régler sur place, en espèces."
+confirmation: "Tu recevras un e-mail de confirmation après ta réservation."
+sans_reservation: "Pas de réservation nécessaire !"

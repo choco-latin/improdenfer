@@ -1,0 +1,8 @@
+{%- comment -%}
+    Affiche une date en français : « 09 Janvier » ou, avec annee=true, « 09 Janvier 2027 ».
+    Utilisation : {% include date-fr.html date=e.date annee=true %}
+{%- endcomment -%}
+{%- assign mois = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," -%}
+{%- assign m = include.date | date: "%-m" | minus: 1 -%}
+{{- include.date | date: "%d" }} {{ mois[m] | capitalize -}}
+{%- if include.annee %} {{ include.date | date: "%Y" }}{% endif -%}

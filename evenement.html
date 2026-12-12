@@ -1,0 +1,133 @@
+---
+layout: default
+---
+
+{% comment %}
+    Modèle de la page d'un événement.
+    Les informations viennent de :
+      - _data/spectacles.yml   (l'événement lui-même)
+      - _data/lieux.yml        (adresse et accès du lieu)
+      - _data/reservation.yml  (prix par défaut, paiement, confirmation)
+{% endcomment %}
+
+{% assign e     = page.evenement %}
+{% assign lieu  = site.data.lieux[e.lieu] %}
+{% assign today = site.time | date: "%Y-%m-%d" %}
+{% assign jour  = e.date | date: "%Y-%m-%d" %}
+
+{% comment %} Prix propre à l'événement, sinon prix par défaut de son type {% endcomment %}
+{% assign prix = e.tarif %}
+{% if prix == nil %}
+    {% assign prix = site.data.reservation.tarifs[e.type] %}
+{% endif %}
+
+
+<section class="hero hero-short">
+    <h1>{{ e.type }} du {% include date-fr.html date=e.date %}</h1>
+</section>
+
+
+<section class="dark event-page">
+
+    <div class="event-page-grid">
+
+        <img class="event-poster"
+             src="{{ '/assets/images/spectacles/' | append: e.image | relative_url }}"
+             alt="Affiche : {{ e.type }} du {% include date-fr.html date=e.date annee=true %}">
+
+        <div class="event-details">
+
+            <h2>{% include date-fr.html date=e.date annee=true %}</h2>
+
+            <p class="event-meta">de {{ e.horaires }}</p>
+
+            {% if e.description %}
+                <p>{{ e.description }}</p>
+            {% endif %}
+
+            {% if lieu %}
+                <h3>Lieu</h3>
+                <p>
+                    <strong>{{ lieu.nom }}</strong><br>
+                    {{ lieu.adresse }}
+                </p>
+            {% endif %}
+
+            {% if prix != nil and prix != "" %}
+                <h3>Tarif</h3>
+                <p>
+                    {% if prix == 0 %}Gratuit{% else %}{{ prix }}€{% endif %}
+                    {% if prix != 0 and site.data.reservation.paiement %}
+                        <br>{{ site.data.reservation.paiement }}
+                    {% endif %}
+                </p>
+            {% endif %}
+
+            {% if lieu.acces %}
+                <h3>Comment venir</h3>
+                <ul class="access-list">
+                    {% for a in lieu.acces %}
+                        <li>{{ a }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="dark center event-booking">
+
+    {% if jour < today %}
+
+        <h2>Événement passé</h2>
+        <p>Cet événement a déjà eu lieu. <a href="{{ '/spectacles/' | relative_url }}">Voir les prochains spectacles</a></p>
+
+    {% elsif e.reservation == false or e.reservation == "non" or e.reservation == "Non" or e.reservation == "NON" %}
+
+        {% comment %} reservation: non  → pas de formulaire, message « pas de réservation nécessaire » {% endcomment %}
+        <p>{{ e.reservation_texte | default: site.data.reservation.sans_reservation }}</p>
+
+    {% elsif e.reservation and e.reservation != "" %}
+
+        <h2>Réserver ma place</h2>
+
+        {% if site.data.reservation.confirmation %}
+            <p>{{ site.data.reservation.confirmation }}</p>
+        {% endif %}
+
+        {% capture titre_formulaire %}Réservation : {{ e.type }}{% endcapture %}
+        {% include framaform.html url=e.reservation title=titre_formulaire %}
+
+        <p class="small">
+            Le formulaire ne s'affiche pas ?
+            <a href="{{ e.reservation }}">Ouvre-le dans une nouvelle page</a>.
+        </p>
+
+    {% else %}
+
+        <h2>Réservation</h2>
+
+        {% if e.reservation_texte %}
+            <p>{{ e.reservation_texte }}</p>
+        {% else %}
+            <p>Les réservations ne sont pas encore ouvertes pour cet événement.</p>
+        {% endif %}
+
+    {% endif %}
+
+</section>
+
+
+{% if lieu %}
+<section class="event-map">
+    <iframe class="map"
+            title="Carte : {{ lieu.nom }}"
+            loading="lazy"
+            src="https://maps.google.com/maps?q={{ lieu.adresse | url_encode }}&output=embed">
+    </iframe>
+</section>
+{% endif %}

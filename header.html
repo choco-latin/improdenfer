@@ -1,0 +1,41 @@
+<header class="site-header">
+
+    <a class="logo" href="{{ '/' | relative_url }}">
+        <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="Impro d'Enfer">
+    </a>
+
+    <button class="burger" aria-label="Menu" aria-expanded="false">
+        <span></span>
+    </button>
+
+    <nav class="nav">
+
+        <a href="{{ '/' | relative_url }}"
+           {% if page.url == '/' %}class="active"{% endif %}>
+            Accueil
+        </a>
+
+        <a href="{{ '/nous-rejoindre/' | relative_url }}"
+           {% if page.url == '/nous-rejoindre/' %}class="active"{% endif %}>
+            Nous rejoindre
+        </a>
+
+        <a href="{{ '/spectacles/' | relative_url }}"
+           {% if page.url == '/spectacles/' %}class="active"{% endif %}>
+            Spectacles
+        </a>
+
+        <a href="{{ '/qui-sommes-nous/' | relative_url }}"
+           {% if page.url == '/qui-sommes-nous/' %}class="active"{% endif %}>
+            Qui sommes-nous ?
+        </a>
+
+        <a href="#contact">
+            Contact
+        </a>
+
+        {% include social.html %}
+
+    </nav>
+
+</header>
