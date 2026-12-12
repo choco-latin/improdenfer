@@ -1,17 +1,21 @@
 name: Publication du site
+
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "0 2 * * *"
-  workflow_dispatch:
+    - cron: "0 2 * * *"   # chaque nuit, pour masquer les événements passés
+  workflow_dispatch:       # bouton "Run workflow" pour relancer à la main
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,10 +27,21 @@ jobs:
           bundler-cache: true
       - id: pages
         uses: actions/configure-pages@v5
+      - name: Récupérer les publications Instagram
+        run: |
+          url=$(sed -n 's/^instagram_feed: *//p' _data/site.yml | tr -d '"')
+          echo "Flux : $url"
+          if curl -fsSL "$url" -o /tmp/feed.json; then
+            mv /tmp/feed.json _data/instagram_feed.json
+            python3 -c "import json; print(len(json.load(open('_data/instagram_feed.json'))['posts']), 'publications récupérées')"
+          else
+            echo "::warning::Flux Instagram indisponible, le carrousel sera vide"
+          fi
       - run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
       - uses: actions/upload-pages-artifact@v3
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
